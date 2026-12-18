@@ -1,0 +1,55 @@
+network:
+  version: 2
+  renderer: networkd
+  dummy-devices:
+    iface-ecmp:
+      addresses:
+        - 10.230.95.83/32
+      mtu: 9214
+      optional: true
+      routing-policy:
+        - from: 0.0.0.0/0
+          mark: 1111
+          table: 1111
+
+  ethernets:
+    ens34np0:
+      match:
+        name: ens9
+      set-name: ens34np0
+      addresses:
+        - 10.230.93.83/32
+        - 10.230.95.83/32
+      mtu: 9214
+      link-local: [ipv6]
+      optional: true
+
+    ens35np0:
+      match:
+        name: ens10
+      set-name: ens35np0
+      addresses:
+        - 10.230.94.83/32
+        - 10.230.95.83/32
+      mtu: 9214
+      link-local: [ipv6]
+      optional: true
+
+  vrfs:
+    vrf-ecmp:
+      interfaces:
+        - iface-ecmp
+      optional: true
+      table: 1111
+
+    vrf-ens34np0:
+      interfaces:
+        - ens34np0
+      optional: true
+      table: 1201
+
+    vrf-ens35np0:
+      interfaces:
+        - ens35np0
+      optional: true
+      table: 1202

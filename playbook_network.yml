@@ -1,0 +1,67 @@
+# site.yml
+- name: Configure Netplan on Init nodes
+  hosts: init-1
+  become: true
+  serial: 1
+  tasks:
+    - name: Install data-interface Netplan config
+      ansible.builtin.template:
+        src: init-1_netplan.yaml.j2
+        dest: /etc/netplan/60-bond0.yaml
+        owner: root
+        group: root
+        mode: "0600"
+        backup: true
+      notify: Apply Netplan
+
+    - name: Validate the combined Netplan configuration
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: not ansible_check_mode
+
+  handlers:
+    - name: Apply Netplan
+      ansible.builtin.command: netplan apply
+
+- name: Configure Netplan on DNs
+  hosts: dn-2
+  become: true
+  serial: 1
+  tasks:
+    - name: Install datapath Netplan config
+      ansible.builtin.template:
+        src: dn-2_netplan.yaml.j2
+        dest: /etc/netplan/60-datapath.yaml
+        owner: root
+        group: root
+        mode: "0600"
+        backup: true
+      notify: Apply Netplan
+
+    - name: Validate the combined Netplan configuration
+      ansible.builtin.command: netplan generate
+      changed_when: false
+      when: not ansible_check_mode
+
+  handlers:
+    - name: Apply Netplan
+      ansible.builtin.command: netplan apply
+
+- name: Configure FRR on DNs
+  hosts: dn-2
+  become: true
+  serial: 1
+  tasks:
+    - name: Install FRR config
+      ansible.builtin.template:
+        src: dn-2_frr.conf.j2
+        dest: /etc/frr/frr.conf
+        owner: frr
+        group: frr
+        mode: "0640"
+        backup: true
+      notify: Restart FRR
+
+  handlers:
+    - name: Restart FRR
+      ansible.builtin.command: systemctl restart frr
