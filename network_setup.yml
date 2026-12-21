@@ -6,7 +6,7 @@
   tasks:
     - name: Install data-interface Netplan config
       ansible.builtin.template:
-        src: init-1_netplan.yaml.j2
+        src: playbooks/init-1_netplan.yaml.j2
         dest: /etc/netplan/60-bond0.yaml
         owner: root
         group: root
@@ -30,7 +30,7 @@
   tasks:
     - name: Install datapath Netplan config
       ansible.builtin.template:
-        src: dn-2_netplan.yaml.j2
+        src: playbooks/dn-2_netplan.yaml.j2
         dest: /etc/netplan/60-datapath.yaml
         owner: root
         group: root
@@ -54,7 +54,7 @@
   tasks:
     - name: Install FRR config
       ansible.builtin.template:
-        src: dn-2_frr.conf.j2
+        src: playbooks/dn-2_frr.conf.j2
         dest: /etc/frr/frr.conf
         owner: frr
         group: frr
