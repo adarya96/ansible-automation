@@ -1,7 +1,7 @@
 # inventory.yml
 all:
   children:
-    init_netplan:
+    init_list:
       hosts:
         init-1:
           ansible_host: init-1
@@ -11,9 +11,18 @@ all:
           data_interface: eth0
           data_address: 192.168.200.6/24
           ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
-          
-    dn_frr:
+
+    dn_list:
       hosts:
+        dn-1:
+          ansible_host: dn-1
+          ansible_user: pureuser
+          ansible_password: pureuser
+          ansible_become_password: pureuser
+          data_interface: eth0
+          data_address: 192.168.200.4/24
+          ansible_ssh_common_args: "-o StrictHostKeyChecking=no"
+
         dn-2:
           ansible_host: dn-2
           ansible_user: pureuser

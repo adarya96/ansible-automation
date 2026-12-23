@@ -1,4 +1,4 @@
-# site.yml
+# network_setup.yml
 - name: Configure Netplan on Init nodes
   hosts: init-1
   become: true

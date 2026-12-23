@@ -1,0 +1,15 @@
+# enable_exapurity.yml
+- name: Enable ExaPurity service on DNs
+  hosts: dn-1, dn-2
+  become: true
+  serial: 1
+  tasks:
+    - name: Enable ExaPurity daemon
+      ansible.builtin.command: /opt/ir/purecli exapurity enable
+      changed_when: false
+      when: not ansible_check_mode
+
+    - name: Check ExaPurity service status
+      ansible.builtin.command: systemctl status exapurity
+      changed_when: false
+      when: not ansible_check_mode
